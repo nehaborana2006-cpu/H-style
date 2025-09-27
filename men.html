@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Category - Men</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background:#f9f9f9; margin:0; padding:20px; }
+  a { text-decoration:none; color:inherit; }
+  .container { max-width:900px; margin:auto; background:#fff; border-radius:10px; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.08);}
+  h1 { text-align:center; color:#a88c59; margin-bottom:20px; }
+  .subcategory-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:20px; }
+  .subcategory-card { background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.08); text-align:center; transition:transform 0.3s; }
+  .subcategory-card img { width:100%; height:auto; object-fit:contain; background-color: #fff;}
+  .subcategory-card .name { margin:10px 0; font-weight:600; color:#333; text-transform:capitalize; }
+  .subcategory-card .btn { display:inline-block; margin-bottom:12px; padding:8px 14px; background:#a88c59; color:#fff; border-radius:6px; transition:background 0.3s; }
+  .subcategory-card:hover { transform:translateY(-5px); }
+  .subcategory-card .btn:hover { background:#7c6b41; }
+  .btn { display:inline-block; margin-top:20px; background:#a88c59; color:#fff; padding:10px 20px; border-radius:6px; font-weight:600; }
+  .btn:hover { background:#7c6b41; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Men</h1>
+  <div class="subcategory-grid">
+    <div class="subcategory-card">
+      <img src="https://image.hm.com/assets/hm/42/45/4245d67b641a4e5e371b536848076c11d757b3ca.jpg?imwidth=768" alt="Jeans">
+      <div class="name">Jeans</div>
+      <a href="product.html"></a>
+    </div>
+    <div class="subcategory-card">
+      <img src="https://image.hm.com/assets/hm/16/d6/16d68b959c6003acc2195274adcc21e3871b6f31.jpg?imwidth=768" alt="Shirts">
+      <div class="name">Shirts</div>
+      <a href="product.html"></a>
+    </div>
+    <div class="subcategory-card">
+      <img src="https://image.hm.com/assets/hm/58/10/5810435bdbe29db9580f24e51c849c3ff56e9c23.jpg?imwidth=768" alt="Jackets">
+      <div class="name">Jackets</div>
+      <a href="product.html"></a>
+    </div>
+    <div class="subcategory-card">
+      <img src="https://image.hm.com/assets/hm/12/04/120420bc2bedd11cc784672272c10f9c90220da8.jpg?imwidth=768" alt="Shoes">
+      <div class="name">Tishirt</div>
+      <a href="product.html"></a>
+    </div>
+  </div>
+  <button onclick="BackToHome()" class="btn">Back To Home</button>
+</div>
+<script>
+  function BackToHome(){
+      window.location.href="/main";
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Detail - Formal Blazer</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background:#f9f9f9; margin:0; padding:20px; color:#333; }
+  .container { max-width:900px; margin:auto; background:#fff; border-radius:10px; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.08);}
+  h1 { text-align:center; color:#a88c59; margin-bottom:20px; }
+  .product-detail { display:flex; flex-wrap:wrap; gap:30px; justify-content:center; align-items:flex-start; }
+  .img-container { flex:1 1 300px; max-width:300px; border-radius:10px; overflow:hidden; background:#f4f4f4; display:flex; align-items:center; justify-content:center; }
+  .img-container img { width:100%; object-fit:contain; border-radius:10px; background-color: #fff; height:auto; }
+  .details { flex:1 1 300px; display:flex; flex-direction:column; justify-content:flex-start; }
+  .details p.price { font-size:24px; font-weight:600; color:#777; margin-bottom:20px; }
+  .details p.desc { font-size:16px; color:#333; line-height:1.5; }
+  .btn { display:inline-block; margin-top:20px; background:#a88c59; color:#fff; padding:10px 20px; border-radius:6px; font-weight:600; text-decoration:none; }
+  .btn:hover { background:#7c6b41; }
+  @media(max-width:640px){ .product-detail{flex-direction:column; align-items:center;text-align:center;} .img-container{max-width:100%;} }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Formal Blazer</h1>
+  <div class="product-detail">
+    <div class="img-container">
+      <img src="https://image.hm.com/assets/hm/44/5b/445b961f31ad0fcdb197ab8b39eb8b0341b6c4b0.jpg?imwidth=768" alt="Formal Blazer">
+    </div>
+    <div class="details">
+      <p class="price">$49.99</p>
+      <p class="desc">
+        This stylish Formal Blazer is perfect for business meetings or evening events. Made with premium materials for comfort and durability. Pair it with matching trousers for a complete look.
+      </p>
+     <button onclick="BackToHome()" class="btn">Back To Home</button>
+    </div>
+  </div>
+</div>
+<script>
+function BackToHome(){
+      window.location.href="/main";
+    }
+    </script>
+</body>
+</html>

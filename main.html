@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>H-Style Fashion</title>
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+      background-color: #fff;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+    }
+    .logo { font-size: 24px; font-weight: bold; color: #a88c59; }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { font-size: 14px; padding: 8px 0; transition: color 0.2s; }
+    .nav-links a:hover { color: #7c6b41; }
+
+    /* Hero Slider */
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 100%;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 36px;
+      font-weight: 600;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+      text-transform: uppercase;
+      transition: left 0.8s ease-in-out;
+    }
+    .slide.active {
+      left: 0;
+    }
+    .slide.prev {
+      left: -100%;
+    }
+
+    /* Container */
+    .container { max-width: 1100px; margin: 0 auto 60px auto; padding: 0 15px; }
+
+    /* Section Titles */
+    .section-title { font-size: 28px; margin-bottom: 20px; text-align: center; color: #333; }
+
+    /* Categories */
+    .categories { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .category-card {
+      flex: 1 1 45%;
+      max-width: 45%;
+      background-color: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .category-card img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      background-color: #fff
+    }
+    .category-card .btn {
+      margin-bottom: 10px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: #fff;
+      background-color: #cdc2ab;
+      display: inline-block;
+      transition: background-color 0.3s;
+      align-items: center;
+    }
+    .category-card .btn:hover { background-color: #7c6b41; }
+    .category-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+
+    /* Products */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-card img { width: 100%; height: auto; object-fit: contain; display: block; border-radius: 8px 8px 0 0; background-color: #fff; }
+    .product-info { padding: 15px; }
+    .product-name { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+    .product-price { font-size: 14px; color: #777; margin-bottom: 12px; }
+    .product-info .btn { background-color: #a88c59; border-radius: 5px; padding: 10px 16px; color: white; font-weight: 600; }
+    .product-info .btn:hover { background-color: #7c6b41; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+
+    /* Footer */
+    footer {
+      background-color: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    footer a { color: #ccc; }
+    footer a:hover { color: #fff; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .categories { flex-direction: column; }
+      .category-card { max-width: 100%; flex-basis: 100%; }
+      .slide { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo"><a href="#">H-Style</a></div>
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Women</a>
+        <a href="#">Men</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ✅ Hero Slider -->
+  <div class="hero-slider" id="heroSlider">
+    <div class="slide active" style="background-image: url('https://image.hm.com/content/dam/global_campaigns/season_02/women/9102a/9102A-3x2-CPD-8-festive-2025-women.jpg?imwidth=1366');">
+      New Season Arrivals
+    </div>
+    <div class="slide" style="background-image: url('https://image.hm.com/content/dam/global_campaigns/season_02/men/9102a/9102A-3x2-CPD-3-festive-2025-men.jpg?imwidth=1366');">
+      Chic Formal Styles
+    </div>
+    <div class="slide" style="background-image: url('https://image.hm.com/content/dam/global_campaigns/season_02/women/9102a/9102A-3x2-CPD-3-festive-2025-women.jpg?imwidth=1366');">
+      Elegant Everyday Wear
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="categories">
+      <div class="category-card">
+        <img src="https://image.hm.com/assets/hm/a7/3a/a73a72ac8a0f49807491b2b0084251fa4437df42.jpg?imwidth=768" alt="Women Category"> 
+        <button onclick="Women()" class="btn">Women</button>
+      </div>
+      <div class="category-card">
+        <img src="https://image.hm.com/assets/hm/d3/df/d3df505e762fb69682e60901d54911e7153d54a6.jpg?imwidth=768" alt="Men Category">
+        <button onclick="Men()" class="btn">Men</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Arrivals -->
+  <div class="container">
+    <h2 class="section-title">New Arrivals</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://image.hm.com/assets/hm/4b/68/4b68b8227677fbf7e613d4e156258cf7ab5dd561.jpg?imwidth=768" alt="Product 1">
+        <div class="product-info">
+          <div class="product-name">Formal Blazer</div>
+          <div class="product-price">$49.99</div>
+          <button onclick="product()" class="btn">View</button>
+        </div>
+      </div>
+    
+      
+
+      <div class="product-card">
+        <img src="https://image.hm.com/assets/hm/72/5a/725ab71bfcd7386518cf0e0d83911cd6036b9eda.jpg?imwidth=768" alt="Product 2">
+        <div class="product-info">
+          <div class="product-name">White Skirt</div>
+          <div class="product-price">$89.99</div>
+          <button onclick="New1()" class="btn">View</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 H-Style Fashion. All rights reserved.
+  </footer>
+
+  <script>
+    function Women(){
+      window.location.href="/Women";
+    }
+    function Men(){
+      window.location.href="/Men";
+    }
+    function product(){
+      window.location.href="/Product";
+    }
+    function New1(){
+      window.location.href="/Product2";
+    }
+
+    // ✅ Hero Slider Script
+    const slides = document.querySelectorAll('.hero-slider .slide');
+    let current = 0;
+
+    function showSlide(next) {
+      slides[current].classList.remove('active');
+      current = next;
+      slides[current].classList.add('active');
+    }
+
+    setInterval(() => {
+      let next = current + 1;
+      if (next >= slides.length) next = 0;
+      showSlide(next);
+    }, 2000);
+  </script>
+
+</body>
+</html>
